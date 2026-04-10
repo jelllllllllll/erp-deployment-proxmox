@@ -1,0 +1,4 @@
+naming_series,supplier_type,supplier_name,supplier_group,country,default_currency,default_price_list,tax_id,supplier_details
+SUP-.YYYY.-,Company,PT Sinar Diagnostik,Importir Alkes,Indonesia,IDR,Beli BMN,01.234.567.8-091.000,Importir alat diagnostik dan terapi
+SUP-.YYYY.-,Company,PT Medis Prima Consumable,Distributor Consumable,Indonesia,IDR,Beli BMN,02.345.678.9-091.000,Distributor consumable medis
+SUP-.YYYY.-,Company,PT Sarana Lab Nusantara,Distributor Laboratorium,Indonesia,IDR,Beli BMN,03.456.789.0-091.000,Distributor alat dan consumable laboratorium

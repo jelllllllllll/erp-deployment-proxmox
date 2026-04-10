@@ -1,0 +1,5 @@
+warehouse_name,parent_warehouse,company,is_group,is_rejected_warehouse
+Gudang Pusat,All Warehouses - BMN,PT Budi Medika Nusantara,0,0
+Gudang QC,All Warehouses - BMN,PT Budi Medika Nusantara,0,0
+Gudang Retur,All Warehouses - BMN,PT Budi Medika Nusantara,0,1
+Showroom,All Warehouses - BMN,PT Budi Medika Nusantara,0,0

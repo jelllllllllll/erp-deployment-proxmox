@@ -1,0 +1,3 @@
+price_list_name,currency,buying,selling,enabled,price_not_uom_dependent
+Beli BMN,IDR,1,0,1,1
+Jual BMN,IDR,0,1,1,1

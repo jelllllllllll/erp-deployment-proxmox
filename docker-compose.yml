@@ -1,0 +1,4 @@
+name: erpnext-local
+
+include:
+  - ./erpnext-src/docker-compose.yml

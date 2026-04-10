@@ -1,0 +1,828 @@
+{% extends "templates/web.html" %}
+{% block navbar %}{% endblock %}
+
+{% macro email_login_body() -%}
+{% if not disable_user_pass_login or (ldap_settings and ldap_settings.enabled) %}
+<div class="page-card-body">
+	<div class="form-group">
+		<label class="form-label" for="login_email">{{ _("Email / Username / No Handphone") }}</label>
+		<div class="email-field">
+			<input type="text" id="login_email" class="form-control"
+				placeholder="{% if login_name_placeholder %}{{ login_name_placeholder }}{% else %}{{ _('Email / Username / No Handphone') }}{% endif %}"
+				required autofocus autocomplete="username">
+
+			<svg class="field-icon email-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+				xmlns="http://www.w3.org/2000/svg">
+				<use class="es-lock" href="#es-line-email"></use>
+			</svg>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label class="form-label" for="login_password">{{ _("Password") }}</label>
+		<div class="password-field">
+			<input type="password" id="login_password" class="form-control" placeholder="********"
+				autocomplete="current-password" required>
+
+			<span toggle="#login_password" class="toggle-password text-muted" aria-label="{{ _('Show Password') }}">
+				<svg class="eye-icon eye-open" viewBox="0 0 24 24" aria-hidden="true">
+					<path fill="currentColor" d="M12 5c5.2 0 9.27 3.11 11 7c-1.73 3.89-5.8 7-11 7S2.73 15.89 1 12c1.73-3.89 5.8-7 11-7zm0 2C8.2 7 5.13 9.13 3.18 12C5.13 14.87 8.2 17 12 17s6.87-2.13 8.82-5C18.87 9.13 15.8 7 12 7zm0 2.5A2.5 2.5 0 1 1 9.5 12A2.5 2.5 0 0 1 12 9.5z"/>
+				</svg>
+				<svg class="eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
+					<path fill="currentColor" d="M2.28 3.69L1 4.97l3.05 3.05A12.2 12.2 0 0 0 1 12c1.73 3.89 5.8 7 11 7c1.94 0 3.7-.43 5.24-1.16l2.79 2.79l1.27-1.27zM12 17c-3.8 0-6.87-2.13-8.82-5a10.2 10.2 0 0 1 2.3-2.44l1.58 1.58A4.5 4.5 0 0 0 12 16.5c.7 0 1.36-.16 1.95-.44l1.59 1.59c-1.05.23-2.22.35-3.54.35zm0-10c5.2 0 9.27 3.11 11 7a11.8 11.8 0 0 1-3.12 3.98l-1.43-1.43A10.1 10.1 0 0 0 20.82 12C18.87 9.13 15.8 7 12 7c-1.16 0-2.24.2-3.23.55L7.2 5.98C8.68 5.35 10.28 5 12 5zm-.35 2.52l3.83 3.83c.01-.12.02-.23.02-.35A3.5 3.5 0 0 0 12 9.5c-.12 0-.23.01-.35.02zM8.5 12c0-.12.01-.23.02-.35l3.83 3.83A3.5 3.5 0 0 1 8.5 12z"/>
+				</svg>
+			</span>
+		</div>
+	</div>
+
+	{% if not disable_user_pass_login %}
+	<p class="forgot-password-message">
+		<a href="#forgot">{{ _("Lupa Password?") }}</a>
+	</p>
+	{% endif %}
+</div>
+{% endif %}
+<div class="page-card-actions">
+	{% if not disable_user_pass_login %}
+	<button class="btn btn-sm btn-primary btn-block btn-login" type="submit">
+		{{ _("Masuk") }}</button>
+	{% endif %}
+	{% if ldap_settings and ldap_settings.enabled %}
+	<button class="btn btn-sm {{ "btn-primary" if disable_user_pass_login else "btn-default" }} btn-block btn-login btn-ldap-login">
+		{{ _("Login with LDAP") }}</button>
+	{% endif %}
+</div>
+{% endmacro %}
+
+{% block head_include %}
+{{ include_style('login.bundle.css') }}
+<style>
+	html, body {
+		min-height: 100%;
+	}
+
+	body {
+		background: #9fc0f8 url('/files/accurate-bg-login.png') center center / cover no-repeat fixed;
+	}
+
+	.page-content-wrapper {
+		background: transparent !important;
+	}
+
+	.web-footer,
+	footer.web-footer {
+		display: none !important;
+	}
+
+	.suncurate-auth-view {
+		min-height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 32px 16px;
+	}
+
+	.suncurate-auth-shell {
+		width: min(1080px, 100%);
+		display: grid;
+		grid-template-columns: 1.02fr 0.9fr;
+		background: rgba(255, 255, 255, 0.97);
+		border-radius: 24px;
+		overflow: hidden;
+		box-shadow: 0 24px 60px rgba(50, 85, 145, 0.18);
+		backdrop-filter: blur(10px);
+	}
+
+	.suncurate-auth-aside {
+		padding: 42px 38px 28px;
+		background:
+			linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(248,251,255,0.96) 100%);
+		border-right: 1px solid rgba(211, 224, 244, 0.85);
+		display: flex;
+		flex-direction: column;
+	}
+
+	.suncurate-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 8px 14px;
+		border-radius: 999px;
+		background: #eef5ff;
+		color: #2056a4;
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.suncurate-pill-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: linear-gradient(180deg, #fb8500 0%, #f13a72 100%);
+		box-shadow: 0 0 0 6px rgba(241, 58, 114, 0.12);
+	}
+
+	.suncurate-marketing-title {
+		margin: 22px 0 10px;
+		font-size: 40px;
+		line-height: 1.1;
+		font-weight: 800;
+		color: #284063;
+	}
+
+	.suncurate-marketing-text {
+		margin: 0;
+		font-size: 16px;
+		line-height: 1.7;
+		color: #667085;
+		max-width: 460px;
+	}
+
+	.suncurate-illustration-wrap {
+		margin-top: 24px;
+		background: #ffffff;
+		border: 1px solid #e8edf6;
+		border-radius: 14px;
+		overflow: hidden;
+		display: flex;
+		justify-content: center;
+	}
+
+	.suncurate-illustration {
+		width: 100%;
+		height: 430px;
+		object-fit: cover;
+		object-position: center 58%;
+	}
+
+	.suncurate-aside-footer {
+		margin-top: auto;
+		padding-top: 18px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.suncurate-side-logo {
+		width: auto !important;
+		height: 110px !important;
+		max-width: 100% !important;
+		max-height: none !important;
+		object-fit: contain;
+		object-position: left center;
+		display: block;
+	}
+
+	.suncurate-tagline {
+		font-size: 12px;
+		letter-spacing: 0.28em;
+		font-weight: 700;
+		color: #7b879a;
+	}
+
+	.suncurate-auth-panel {
+		padding: 42px 48px 36px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	.page-card-head.suncurate-head {
+		margin-bottom: 26px;
+		text-align: left;
+	}
+
+	.page-card-head.suncurate-head .app-logo {
+		width: 320px !important;
+		height: 146px !important;
+		max-width: min(100%, 320px) !important;
+		max-height: none !important;
+		object-fit: cover;
+		object-position: center center;
+		display: block;
+		margin: 0 0 18px;
+	}
+
+	.page-card-head.suncurate-head h4 {
+		font-size: 36px;
+		line-height: 1.15;
+		font-weight: 800;
+		color: #2f3d57;
+		margin: 0 0 8px;
+	}
+
+	.suncurate-head-subtitle {
+		font-size: 16px;
+		color: #8591a5;
+		margin: 0;
+	}
+
+	.login-content.page-card {
+		background: transparent;
+		border: 0;
+		box-shadow: none;
+		padding: 0;
+	}
+
+	.page-card-body,
+	.page-card-actions {
+		padding: 0 !important;
+	}
+
+	.page-card-body {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+
+	.page-card-body .form-group {
+		margin-bottom: 0;
+	}
+
+	.page-card-body .form-label {
+		display: block;
+		font-size: 15px;
+		font-weight: 700;
+		color: #43546e;
+		margin-bottom: 10px;
+	}
+
+	.email-field,
+	.password-field {
+		position: relative;
+		display: block;
+	}
+
+	.form-control {
+		height: 54px;
+		padding-left: 46px !important;
+		padding-right: 54px !important;
+		border-radius: 14px !important;
+		border: 1px solid #d8e2f0 !important;
+		background: #fff !important;
+		box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+		font-size: 15px;
+	}
+
+	.form-control:focus {
+		border-color: #8bb2ff !important;
+		box-shadow: 0 0 0 4px rgba(67, 120, 255, 0.12) !important;
+	}
+
+	.field-icon {
+		position: absolute;
+		left: 16px;
+		top: 50%;
+		transform: translateY(-50%);
+		color: #8ea0ba;
+	}
+
+	.password-field .toggle-password {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		right: 12px;
+		margin: auto 0;
+		font-size: 0;
+		font-weight: 700;
+		color: #8a93a2 !important;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		cursor: pointer;
+		user-select: none;
+		border-radius: 8px;
+	}
+
+	.toggle-password::before,
+	.toggle-password::after {
+		content: none !important;
+		display: none !important;
+	}
+
+	.toggle-password .eye-icon {
+		width: 18px;
+		height: 18px;
+		display: block;
+	}
+
+	.toggle-password .eye-off {
+		display: none;
+	}
+
+	.toggle-password.is-visible .eye-open {
+		display: none;
+	}
+
+	.toggle-password.is-visible .eye-off {
+		display: block;
+	}
+
+	input[type="password"]::-ms-reveal,
+	input[type="password"]::-ms-clear {
+		display: none !important;
+		width: 0 !important;
+		height: 0 !important;
+	}
+
+	input[type="password"]::-webkit-textfield-decoration-container,
+	input[type="password"]::-webkit-credentials-auto-fill-button,
+	input[type="password"]::-webkit-clear-button {
+		display: none !important;
+		visibility: hidden !important;
+		pointer-events: none !important;
+	}
+
+	.forgot-password-message {
+		margin: 2px 0 0;
+		text-align: right;
+	}
+
+	.forgot-password-message a {
+		color: #8a93a2;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.page-card-actions {
+		margin-top: 24px;
+	}
+
+	.btn-login.btn-primary {
+		height: 52px;
+		border: 0 !important;
+		border-radius: 14px !important;
+		background: linear-gradient(180deg, #f34a7a 0%, #ec376a 100%) !important;
+		box-shadow: 0 14px 26px rgba(241, 58, 114, 0.28);
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	.btn-login.btn-primary:hover {
+		transform: translateY(-1px);
+	}
+
+	.social-logins {
+		margin-top: 22px;
+	}
+
+	.login-divider {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-size: 14px;
+	}
+
+	.login-divider::before,
+	.login-divider::after {
+		content: "";
+		flex: 1;
+		height: 1px;
+		background: #e0e7f2;
+	}
+
+	.btn-login-option {
+		height: 50px;
+		border-radius: 14px !important;
+		border: 1px solid #d8e2f0 !important;
+		background: #fff !important;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 700;
+	}
+
+	.sign-up-message {
+		margin-top: 20px;
+		color: #7a879a;
+		font-size: 15px;
+	}
+
+	.sign-up-message a {
+		color: #f13a72;
+		font-weight: 700;
+	}
+
+	.form-signup .form-control {
+		padding-left: 16px !important;
+		padding-right: 16px !important;
+	}
+
+	.form-signup .page-card-body .form-group:first-child {
+		margin-bottom: 14px;
+	}
+
+	.signup-name-row {
+		display: grid;
+		grid-template-columns: 126px 1fr;
+		gap: 0;
+	}
+
+	.signup-salutation {
+		border-radius: 14px 0 0 14px !important;
+		border-right: 0 !important;
+		background: #fff !important;
+		padding-left: 14px !important;
+		padding-right: 34px !important;
+		appearance: none;
+		background-image:
+			linear-gradient(45deg, transparent 50%, #7c8799 50%),
+			linear-gradient(135deg, #7c8799 50%, transparent 50%);
+		background-position:
+			calc(100% - 18px) calc(50% - 2px),
+			calc(100% - 12px) calc(50% - 2px);
+		background-size: 6px 6px, 6px 6px;
+		background-repeat: no-repeat;
+	}
+
+	.signup-name-input {
+		border-radius: 0 14px 14px 0 !important;
+		padding-left: 16px !important;
+	}
+
+	@media (max-width: 640px) {
+		.signup-name-row {
+			grid-template-columns: 108px 1fr;
+		}
+	}
+
+	@media (max-width: 992px) {
+		.suncurate-auth-shell {
+			grid-template-columns: 1fr;
+		}
+
+		.suncurate-auth-aside {
+			display: none;
+		}
+
+		.suncurate-auth-panel {
+			padding: 34px 24px 28px;
+		}
+
+		.page-card-head.suncurate-head h4 {
+			font-size: 30px;
+		}
+
+		.page-card-head.suncurate-head .app-logo {
+			width: 270px !important;
+			height: 124px !important;
+			max-width: min(100%, 270px) !important;
+		}
+	}
+</style>
+{% endblock %}
+
+{% macro logo_section(title=None, subtitle=None) %}
+<div class="page-card-head suncurate-head">
+	<img class="app-logo" src="/files/suncurate-logo-source.png" alt="{{ app_name }}">
+	{% if title %}
+	<h4>{{ title }}</h4>
+	{% else %}
+	<h4>{{ _('Masuk ke Akun {0}').format(app_name or _('Frappe')) }}</h4>
+	{% endif %}
+	{% if subtitle %}
+	<p class="suncurate-head-subtitle">{{ subtitle }}</p>
+	{% endif %}
+</div>
+{% endmacro %}
+
+{% macro marketing_panel() %}
+<aside class="suncurate-auth-aside">
+	<div class="suncurate-pill">
+		<span class="suncurate-pill-dot"></span>
+		<span>Suncurate</span>
+	</div>
+	<h2 class="suncurate-marketing-title">Memperlancar operasional healthcare dalam satu sistem</h2>
+	<p class="suncurate-marketing-text">
+		Kelola penjualan, pembelian, gudang, finance, dan tim sales dengan tampilan yang rapi dan siap dipakai harian.
+	</p>
+	<div class="suncurate-illustration-wrap">
+		<img class="suncurate-illustration" src="/files/accurate-login-illustration.svg" alt="Suncurate Illustration">
+	</div>
+	<div class="suncurate-aside-footer">
+		<img class="suncurate-side-logo" src="/files/suncurate-logo-source.png" alt="{{ app_name }}">
+	</div>
+</aside>
+{% endmacro %}
+
+{% block page_content %}
+<div>
+	<noscript>
+		<div class="text-center my-5">
+			<h4>{{ _("Javascript is disabled on your browser") }}</h4>
+			<p class="text-muted">
+				{{ _("You need to enable JavaScript for your app to work.") }}<br>{{ _("To enable it follow the instructions in the following link: {0}").format("<a href='https://enable-javascript.com/'>enable-javascript.com</a></p>") }}
+		</div>
+	</noscript>
+
+	<section class='for-login suncurate-auth-view'>
+		<div class="suncurate-auth-shell">
+			{{ marketing_panel() }}
+			<div class="suncurate-auth-panel">
+				{{ logo_section(_('Masuk ke Akun {0}').format(app_name or _('Frappe')), _('Selamat datang kembali')) }}
+				<div class="login-content page-card">
+					<form class="form-signin form-login" role="form">
+						{%- if social_login or login_with_email_link -%}
+						<div class="page-card-body">
+							<form class="form-signin form-login" role="form">
+								{{ email_login_body() }}
+							</form>
+							<div class="social-logins text-center">
+								{% if not disable_user_pass_login or (ldap_settings and ldap_settings.enabled) %}
+								<p class="text-muted login-divider">{{ _("atau masuk dengan") }}</p>
+								{% endif %}
+								<div class="social-login-buttons">
+									{% for provider in provider_logins %}
+									<div class="login-button-wrapper">
+										<a href="{{ provider.auth_url }}"
+											class="btn btn-block btn-default btn-sm btn-login-option btn-{{ provider.name }}">
+											{% if provider.icon %}
+												{{ provider.icon }}
+											{% endif %}
+											{{ _("Login with {0}").format(provider.provider_name) }}</a>
+									</div>
+									{% endfor %}
+								</div>
+
+								{% if login_with_frappe_cloud_url %}
+								<div class="social-login-buttons">
+									<div class="login-button-wrapper">
+										<a href="{{ login_with_frappe_cloud_url }}"
+											class="btn btn-block btn-default btn-sm btn-login-option btn-login-with-frappe-cloud">
+											{{ _("Login with Frappe Cloud") }}</a>
+									</div>
+								</div>
+								{% endif %}
+
+								{% if login_with_email_link %}
+								<div class="login-with-email-link social-login-buttons">
+									<div class="login-button-wrapper">
+										<a href="#login-with-email-link"
+											class="btn btn-block btn-default btn-sm btn-login-option btn-login-with-email-link">
+											{{ _("Login with Email Link") }}</a>
+									</div>
+								</div>
+								{% endif %}
+							</div>
+						</div>
+						{% else %}
+							{{ email_login_body() }}
+						{%- endif -%}
+					</form>
+				</div>
+				{%- if not disable_signup and not disable_user_pass_login -%}
+				<div class="text-center sign-up-message">
+					{{ _("Belum memiliki akun?") }}
+					<a href="#signup">{{ _("Daftar Sekarang") }}</a>
+				</div>
+				{%- endif -%}
+			</div>
+		</div>
+	</section>
+
+	{%- if social_login -%}
+	<section class='for-email-login suncurate-auth-view'>
+		<div class="suncurate-auth-shell">
+			{{ marketing_panel() }}
+			<div class="suncurate-auth-panel">
+				{{ logo_section(_('Masuk ke Akun {0}').format(app_name or _('Frappe')), _('Gunakan email dan password Anda')) }}
+				<div class="login-content page-card">
+					<form class="form-signin form-login" role="form">
+						{{ email_login_body() }}
+					</form>
+				</div>
+				{%- if not disable_signup and not disable_user_pass_login -%}
+				<div class="text-center sign-up-message">
+					{{ _("Belum memiliki akun?") }}
+					<a href="#signup">{{ _("Daftar Sekarang") }}</a>
+				</div>
+				{%- endif -%}
+			</div>
+		</div>
+	</section>
+	{%- endif -%}
+
+	<section class='for-signup {{ "signup-disabled" if disable_signup else "" }} suncurate-auth-view'>
+		<div class="suncurate-auth-shell">
+			{{ marketing_panel() }}
+			<div class="suncurate-auth-panel">
+				{{ logo_section(_('Buat Akun {0}').format(app_name or _('Frappe')), _('Mulai gunakan dashboard Suncurate Anda')) }}
+				<div class="login-content page-card">
+					{%- if not disable_signup -%}
+					{{ signup_form_template }}
+					{%- else -%}
+					<div class='page-card-head mb-2'>
+						<span class='indicator gray'>{{ _("Signup Disabled") }}</span>
+						<p class="text-muted text-normal sign-up-message mt-1 mb-8">{{ _("Signups have been disabled for this website.") }}</p>
+						<div><a href='/' class='btn btn-primary btn-md'>{{ _("Home") }}</a></div>
+					</div>
+					{%- endif -%}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class='for-forgot suncurate-auth-view'>
+		<div class="suncurate-auth-shell">
+			{{ marketing_panel() }}
+			<div class="suncurate-auth-panel">
+				{{ logo_section(_('Lupa Password'), _('Masukkan email untuk reset password')) }}
+				<div class="login-content page-card">
+					<form class="form-signin form-forgot hide" role="form">
+						<div class="page-card-body">
+							<div class="email-field">
+								<input type="email" id="forgot_email" class="form-control"
+									placeholder="{{ _('Email Address') }}" required autofocus autocomplete="username">
+								<svg class="field-icon email-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+									xmlns="http://www.w3.org/2000/svg">
+									<use class="es-lock" href="#es-line-email"></use>
+								</svg>
+							</div>
+						</div>
+						<div class="page-card-actions">
+							<button class="btn btn-sm btn-primary btn-block btn-forgot"
+								type="submit">{{ _("Reset Password") }}</button>
+							<p class="text-center sign-up-message">
+								<a href="#login">{{ _("Back to Login") }}</a>
+							</p>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class='for-login-with-email-link suncurate-auth-view'>
+		<div class="suncurate-auth-shell">
+			{{ marketing_panel() }}
+			<div class="suncurate-auth-panel">
+				{{ logo_section(_('Login with Email Link'), _('Kami akan kirim tautan login ke email Anda')) }}
+				<div class="login-content page-card">
+					<form class="form-signin form-login-with-email-link hide" role="form">
+						<div class="page-card-body">
+							<div class="email-field">
+								<input type="email" id="login_with_email_link_email" class="form-control"
+									placeholder="{{ _('Email Address') }}" required autofocus autocomplete="username">
+								<svg class="field-icon email-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+									xmlns="http://www.w3.org/2000/svg">
+									<use class="es-lock" href="#es-line-email"></use>
+								</svg>
+							</div>
+						</div>
+						<div class="page-card-actions">
+							<button class="btn btn-sm btn-primary btn-block btn-login-with-email-link"
+								type="submit">{{ _("Send login link") }}</button>
+							<p class="text-center sign-up-message">
+								<a href="#login">{{ _("Back to Login") }}</a>
+							</p>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+	(function () {
+		const url = new URL(window.location.href);
+		if (!url.searchParams.get("redirect-to")) {
+			url.searchParams.set("redirect-to", "/suncurate-hub");
+			history.replaceState({}, "", url.pathname + "?" + url.searchParams.toString() + url.hash);
+		}
+	})();
+</script>
+<script>{% include "templates/includes/login/login.js" %}</script>
+<script>
+	(function () {
+		const SALUTATIONS = ["Bapak", "Ibu"];
+		const EYE_ICONS = '<svg class="eye-icon eye-open" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c5.2 0 9.27 3.11 11 7c-1.73 3.89-5.8 7-11 7S2.73 15.89 1 12c1.73-3.89 5.8-7 11-7zm0 2C8.2 7 5.13 9.13 3.18 12C5.13 14.87 8.2 17 12 17s6.87-2.13 8.82-5C18.87 9.13 15.8 7 12 7zm0 2.5A2.5 2.5 0 1 1 9.5 12A2.5 2.5 0 0 1 12 9.5z"/></svg><svg class="eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.28 3.69L1 4.97l3.05 3.05A12.2 12.2 0 0 0 1 12c1.73 3.89 5.8 7 11 7c1.94 0 3.7-.43 5.24-1.16l2.79 2.79l1.27-1.27zM12 17c-3.8 0-6.87-2.13-8.82-5a10.2 10.2 0 0 1 2.3-2.44l1.58 1.58A4.5 4.5 0 0 0 12 16.5c.7 0 1.36-.16 1.95-.44l1.59 1.59c-1.05.23-2.22.35-3.54.35zm0-10c5.2 0 9.27 3.11 11 7a11.8 11.8 0 0 1-3.12 3.98l-1.43-1.43A10.1 10.1 0 0 0 20.82 12C18.87 9.13 15.8 7 12 7c-1.16 0-2.24.2-3.23.55L7.2 5.98C8.68 5.35 10.28 5 12 5zm-.35 2.52l3.83 3.83c.01-.12.02-.23.02-.35A3.5 3.5 0 0 0 12 9.5c-.12 0-.23.01-.35.02zM8.5 12c0-.12.01-.23.02-.35l3.83 3.83A3.5 3.5 0 0 1 8.5 12z"/></svg>';
+
+		function splitSalutation(value) {
+			const text = (value || "").trim();
+			const match = text.match(/^(Bapak|Ibu)\s+/i);
+			if (!match) return { salutation: "Bapak", name: text };
+
+			const salutation = match[1].toLowerCase() === "ibu" ? "Ibu" : "Bapak";
+			const name = text.replace(/^(Bapak|Ibu)\s+/i, "").trim();
+			return { salutation, name };
+		}
+
+		function combineSalutation(input, salutation) {
+			if (!input) return;
+			const raw = splitSalutation(input.value).name;
+			if (!raw) return;
+			input.value = (salutation || "Bapak") + " " + raw;
+		}
+
+		function ensureSignupSalutation() {
+			const signupForm = document.querySelector(".for-signup .form-signup");
+			const fullNameInput = document.getElementById("signup_fullname");
+			if (!signupForm || !fullNameInput) return;
+			if (document.getElementById("signup_salutation")) return;
+
+			const fullNameGroup = fullNameInput.closest(".form-group");
+			if (!fullNameGroup) return;
+
+			const parsed = splitSalutation(fullNameInput.value);
+			if (parsed.name) fullNameInput.value = parsed.name;
+
+			const row = document.createElement("div");
+			row.className = "signup-name-row";
+
+			const salutation = document.createElement("select");
+			salutation.id = "signup_salutation";
+			salutation.className = "form-control signup-salutation";
+			salutation.setAttribute("aria-label", "Sapaan");
+
+			SALUTATIONS.forEach(function (label) {
+				const option = document.createElement("option");
+				option.value = label;
+				option.textContent = label;
+				salutation.appendChild(option);
+			});
+
+			salutation.value = parsed.salutation;
+			fullNameInput.classList.add("signup-name-input");
+
+			row.appendChild(salutation);
+			row.appendChild(fullNameInput);
+			fullNameGroup.appendChild(row);
+
+			salutation.addEventListener("change", function () {
+				combineSalutation(fullNameInput, salutation.value);
+			});
+
+			fullNameInput.addEventListener("blur", function () {
+				combineSalutation(fullNameInput, salutation.value);
+			});
+
+			const submitButton = signupForm.querySelector(".btn-signup");
+			if (submitButton) submitButton.textContent = "Daftar";
+		}
+
+		function syncPasswordEye() {
+			document.querySelectorAll(".toggle-password").forEach(function (toggle) {
+				const target = toggle.getAttribute("toggle");
+				const input = target ? document.querySelector(target) : null;
+				if (!input) return;
+				const isPassword = input.type === "password";
+				if (toggle.querySelectorAll(".eye-icon").length === 0) {
+					toggle.innerHTML = EYE_ICONS;
+				}
+				toggle.classList.toggle("is-visible", !isPassword);
+				toggle.setAttribute("aria-label", isPassword ? "Tampilkan password" : "Sembunyikan password");
+			});
+		}
+
+		function wirePasswordEye() {
+			document.querySelectorAll(".toggle-password").forEach(function (toggle) {
+				if (toggle.dataset.eyeBound === "1") return;
+				toggle.dataset.eyeBound = "1";
+				toggle.addEventListener("click", function () {
+					setTimeout(syncPasswordEye, 0);
+				});
+			});
+			syncPasswordEye();
+		}
+
+		document.addEventListener(
+			"submit",
+			function (event) {
+				if (!event.target || !event.target.matches(".form-signup")) return;
+				const fullNameInput = document.getElementById("signup_fullname");
+				const salutation = document.getElementById("signup_salutation");
+				if (!fullNameInput || !salutation) return;
+				combineSalutation(fullNameInput, salutation.value);
+			},
+			true
+		);
+
+		const setup = function () {
+			ensureSignupSalutation();
+			wirePasswordEye();
+		};
+
+		if (document.readyState === "loading") {
+			document.addEventListener("DOMContentLoaded", setup);
+		} else {
+			setup();
+		}
+
+		const observer = new MutationObserver(function () {
+			ensureSignupSalutation();
+			wirePasswordEye();
+		});
+		observer.observe(document.documentElement, { childList: true, subtree: true });
+	})();
+</script>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

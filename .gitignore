@@ -1,0 +1,27 @@
+*.pyc
+*.py~
+.DS_Store
+conf.py
+latest_updates.json
+.wnf-lang-status
+*.egg-info
+dist/
+erpnext/public/dist
+erpnext/docs/current
+*.swp
+*.swo
+__pycache__
+*~
+.idea/
+.vscode/
+.helix/
+node_modules/
+.backportrc.json
+deploy/proxmox/.env.production
+deploy/proxmox/backups/
+deploy/proxmox/exports/
+# Aider AI Chat
+.aider*
+deploy/local-login/__pycache__/
+tmp_*.html
+tmp_*.css

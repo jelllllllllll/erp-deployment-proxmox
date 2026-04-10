@@ -1,0 +1,6 @@
+territory_name,parent_territory,is_group
+Jabodetabek,All Territories,1
+Jakarta,Jabodetabek,0
+Bekasi,Jabodetabek,0
+Tangerang,Jabodetabek,0
+Bandung,All Territories,0

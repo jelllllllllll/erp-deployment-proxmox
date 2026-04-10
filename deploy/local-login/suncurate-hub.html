@@ -1,0 +1,849 @@
+{% extends "templates/web.html" %}
+{% block navbar %}{% endblock %}
+
+{% block head_include %}
+<style>
+	html, body {
+		min-height: 100%;
+	}
+
+	body {
+		margin: 0;
+		font-family: "Segoe UI", "Inter", sans-serif;
+		background: #dfeefb url("/files/accurate-bg-login.png") center center / cover no-repeat fixed;
+		color: #324563;
+	}
+
+	.page-content-wrapper {
+		max-width: none !important;
+		padding: 0 !important;
+		background: transparent !important;
+	}
+
+	.web-footer,
+	footer.web-footer {
+		display: none !important;
+	}
+
+	.hub-shell {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.hub-topbar {
+		height: 64px;
+		padding: 0 20px;
+		background: rgba(255, 255, 255, 0.96);
+		border-bottom: 1px solid rgba(131, 157, 188, 0.28);
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.hub-top-left,
+	.hub-top-right {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
+	}
+
+	.hub-top-right {
+		justify-content: flex-end;
+	}
+
+	.hub-divider {
+		width: 1px;
+		height: 22px;
+		background: rgba(74, 96, 127, 0.35);
+	}
+
+	.hub-lang {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: #445572;
+		font-size: 16px;
+	}
+
+	.hub-flag-id {
+		width: 18px;
+		height: 12px;
+		border-radius: 2px;
+		border: 1px solid #d3dbe9;
+		background: linear-gradient(180deg, #d9152d 0 50%, #ffffff 50% 100%);
+	}
+
+	.hub-lang select {
+		border: 0;
+		background: transparent;
+		color: #445572;
+		font-size: 16px;
+		outline: none;
+	}
+
+	.hub-ip {
+		font-size: 16px;
+		color: #5a6e8d;
+	}
+
+	.hub-help {
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		border: 1px solid #c8d4e5;
+		background: #ffffff;
+		color: #5e708d;
+		font-size: 16px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+	}
+
+	.hub-logo {
+		height: 36px;
+		width: auto;
+	}
+
+	.hub-shield {
+		width: 34px;
+		height: 34px;
+		border-radius: 10px;
+		border: 1px solid #cfd9e8;
+		background: #ffffff;
+		color: #6a7890;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+	}
+
+	.hub-shield svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	.hub-shield.is-disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+
+	.hub-user {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.25;
+	}
+
+	.hub-user-name {
+		font-size: 13px;
+		font-weight: 700;
+		color: #2f4261;
+	}
+
+	.hub-user-email {
+		font-size: 12px;
+		color: #607290;
+	}
+
+	.hub-avatar {
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		background: #dde5f1;
+		border: 1px solid #c9d4e6;
+	}
+
+	.hub-main {
+		flex: 1;
+		padding: 14px 18px 22px;
+	}
+
+	.hub-toolbar {
+		height: 58px;
+		padding: 0 10px;
+		background: rgba(255, 255, 255, 0.97);
+		border: 1px solid #cedbe9;
+		border-radius: 8px;
+		display: grid;
+		grid-template-columns: auto auto 1fr;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.hub-title {
+		font-size: 38px;
+		font-weight: 500;
+		color: #3a4f72;
+		border-left: 5px solid #e6346d;
+		padding-left: 10px;
+		line-height: 1;
+	}
+
+	.hub-add-btn {
+		width: 54px;
+		height: 40px;
+		border-radius: 8px;
+		border: 0;
+		background: #e93a74;
+		color: #fff;
+		font-size: 34px;
+		line-height: 1;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.hub-search {
+		justify-self: end;
+		width: min(560px, 100%);
+		height: 40px;
+		border-radius: 8px;
+		border: 1px solid #d4dfed;
+		padding: 0 12px;
+		font-size: 16px;
+		outline: none;
+	}
+
+	.hub-grid {
+		margin-top: 14px;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+		gap: 12px;
+	}
+
+	.hub-card {
+		border: 1px solid #cfdbeb;
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.96);
+		overflow: hidden;
+	}
+
+	.hub-card-body {
+		min-height: 138px;
+		padding: 16px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+	}
+
+	.hub-card-avatar {
+		width: 78px;
+		height: 78px;
+		border-radius: 50%;
+		background: #e1e6ef;
+		color: #a3adbd;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 38px;
+		font-weight: 600;
+	}
+
+	.hub-badge {
+		padding: 2px 10px;
+		border-radius: 999px;
+		background: #ffe9cc;
+		color: #d08a22;
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	.hub-card-name {
+		height: 40px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: linear-gradient(180deg, #30a4e5 0%, #1579c7 100%);
+		color: #fff;
+		font-size: 24px;
+		font-weight: 600;
+		text-transform: lowercase;
+	}
+
+	.hub-empty {
+		font-size: 16px;
+		color: #667896;
+		padding: 20px 8px;
+	}
+
+	.hub-modal-backdrop {
+		position: fixed;
+		inset: 0;
+		background: rgba(23, 35, 55, 0.46);
+		display: none;
+		align-items: center;
+		justify-content: center;
+		padding: 14px;
+		z-index: 2000;
+	}
+
+	.hub-modal-backdrop.show {
+		display: flex;
+	}
+
+	.hub-modal {
+		width: min(640px, 100%);
+		background: #fff;
+		border-radius: 10px;
+		box-shadow: 0 24px 60px rgba(17, 35, 63, 0.32);
+		padding: 20px 22px 18px;
+		position: relative;
+	}
+
+	.hub-modal-close {
+		position: absolute;
+		right: 14px;
+		top: 12px;
+		width: 34px;
+		height: 34px;
+		border-radius: 8px;
+		border: 1px solid #d4ddea;
+		background: #fff;
+		color: #5f6f87;
+		font-size: 24px;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.hub-modal-title {
+		font-size: 42px;
+		line-height: 1.15;
+		font-weight: 600;
+		color: #596176;
+		margin: 8px 0 6px;
+		text-align: center;
+	}
+
+	.hub-modal-subtitle {
+		font-size: 20px;
+		color: #7f899f;
+		text-align: center;
+		line-height: 1.4;
+		margin: 0 0 14px;
+	}
+
+	.hub-option {
+		border: 1px solid #dde2ee;
+		border-radius: 10px;
+		padding: 14px;
+		margin-bottom: 10px;
+	}
+
+	.hub-option label {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		cursor: pointer;
+	}
+
+	.hub-option-title {
+		font-size: 30px;
+		font-weight: 600;
+		color: #57607a;
+	}
+
+	.hub-option-desc {
+		font-size: 22px;
+		color: #7a859b;
+		line-height: 1.35;
+	}
+
+	.hub-form label {
+		display: block;
+		font-size: 24px;
+		color: #596176;
+		font-weight: 600;
+		margin: 0 0 6px;
+	}
+
+	.hub-form input,
+	.hub-form select {
+		width: 100%;
+		height: 52px;
+		border: 1px solid #d5ddeb;
+		border-radius: 8px;
+		padding: 0 12px;
+		font-size: 22px;
+		margin-bottom: 10px;
+	}
+
+	.hub-company-logo-row {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-bottom: 12px;
+	}
+
+	.hub-company-logo-preview {
+		width: 78px;
+		height: 78px;
+		border-radius: 50%;
+		border: 1px solid #d5ddeb;
+		background: #f1f4f9;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	.hub-company-logo-preview img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hub-company-logo-empty {
+		font-size: 22px;
+		color: #a1acc0;
+	}
+
+	.hub-upload-btn {
+		height: 40px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 8px;
+		background: #ef5f8d;
+		color: #fff;
+		font-size: 20px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.hub-upload-meta {
+		font-size: 14px;
+		color: #7f899f;
+		margin-top: 6px;
+		line-height: 1.4;
+	}
+
+	.hub-primary {
+		width: 100%;
+		height: 52px;
+		border: 0;
+		border-radius: 8px;
+		background: #ef5f8d;
+		color: #fff;
+		font-size: 24px;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.hub-primary:disabled {
+		background: #c8ced9;
+		cursor: not-allowed;
+	}
+
+	.hub-note {
+		font-size: 14px;
+		color: #8792a8;
+		margin-top: 8px;
+		text-align: center;
+	}
+
+	.hub-modal-link {
+		display: inline-block;
+		width: 100%;
+		margin-top: 10px;
+		text-align: center;
+		font-size: 18px;
+		color: #6969dc;
+		text-decoration: none;
+	}
+
+	.hub-modal-link:hover {
+		text-decoration: underline;
+	}
+
+	@media (max-width: 992px) {
+		.hub-topbar {
+			height: auto;
+			padding: 12px;
+			grid-template-columns: 1fr;
+		}
+
+		.hub-top-left,
+		.hub-top-right {
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		.hub-main {
+			padding: 12px 10px 18px;
+		}
+
+		.hub-toolbar {
+			height: auto;
+			padding: 10px;
+			grid-template-columns: 1fr;
+		}
+
+		.hub-search {
+			justify-self: stretch;
+			width: 100%;
+		}
+
+		.hub-title {
+			font-size: 32px;
+		}
+	}
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="hub-shell">
+	<header class="hub-topbar">
+		<div class="hub-top-left">
+			<div class="hub-lang">
+				<span class="hub-flag-id" aria-hidden="true"></span>
+				<select id="hub-language"></select>
+			</div>
+			<div class="hub-divider"></div>
+			<div class="hub-ip">IP Saat ini: <span id="hub-ip">-</span></div>
+			<div class="hub-divider"></div>
+			<button class="hub-help" id="hub-help" title="Buka Panduan">?</button>
+		</div>
+
+		<div class="hub-top-center">
+			<img src="/files/suncurate-logo-source.png" alt="Suncurate" class="hub-logo">
+		</div>
+
+		<div class="hub-top-right">
+			<button class="hub-shield" id="hub-2fa" title="2FA Setup">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path fill="currentColor" d="M12 2l8 3v6c0 5.35-3.43 10.12-8 11.79C7.43 21.12 4 16.35 4 11V5l8-3zm0 2.13L6 6.4V11c0 4.4 2.73 8.57 6 10.2c3.27-1.63 6-5.8 6-10.2V6.4l-6-2.27zm0 2.87a3 3 0 013 3v1h1a1 1 0 011 1v4a1 1 0 01-1 1H8a1 1 0 01-1-1v-4a1 1 0 011-1h1v-1a3 3 0 013-3zm0 2a1 1 0 00-1 1v1h2v-1a1 1 0 00-1-1z"/>
+				</svg>
+			</button>
+			<div class="hub-divider"></div>
+			<div class="hub-user">
+				<div class="hub-user-name" id="hub-user-name">-</div>
+				<div class="hub-user-email" id="hub-user-email">-</div>
+			</div>
+			<div class="hub-avatar"></div>
+		</div>
+	</header>
+
+	<main class="hub-main">
+		<div class="hub-toolbar">
+			<div class="hub-title">Data Usaha</div>
+			<button class="hub-add-btn" id="hub-add-company" title="Tambah Usaha">+</button>
+			<input class="hub-search" id="hub-search" placeholder="Cari Data Usaha">
+		</div>
+		<section class="hub-grid" id="hub-grid"></section>
+	</main>
+</div>
+
+<div class="hub-modal-backdrop" id="hub-2fa-modal">
+	<div class="hub-modal">
+		<button class="hub-modal-close" data-close="hub-2fa-modal" aria-label="Tutup">&times;</button>
+		<h3 class="hub-modal-title">2-Factor Authentication (2FA)</h3>
+		<p class="hub-modal-subtitle">Pilih jenis keamanan 2FA untuk melindungi akun Anda.</p>
+
+		<div class="hub-option">
+			<label>
+				<input type="radio" name="hub-2fa-method" value="google" checked>
+				<div>
+					<div class="hub-option-title">2FA Google Auth</div>
+					<div class="hub-option-desc">Kode OTP berasal dari aplikasi authenticator.</div>
+				</div>
+			</label>
+		</div>
+		<div class="hub-option">
+			<label>
+				<input type="radio" name="hub-2fa-method" value="email">
+				<div>
+					<div class="hub-option-title">2FA Email Auth</div>
+					<div class="hub-option-desc">Kode verifikasi dikirim ke email pengguna.</div>
+				</div>
+			</label>
+		</div>
+
+		<button class="hub-primary" id="hub-2fa-save">Lanjutkan</button>
+	</div>
+</div>
+
+<div class="hub-modal-backdrop" id="hub-company-modal">
+	<div class="hub-modal">
+		<button class="hub-modal-close" data-close="hub-company-modal" aria-label="Tutup">&times;</button>
+		<h3 class="hub-modal-title">Lengkapi Data Usaha</h3>
+		<p class="hub-modal-subtitle">Buat usaha baru untuk memulai penggunaan ERP.</p>
+
+		<div class="hub-form">
+			<div class="hub-company-logo-row">
+				<div class="hub-company-logo-preview" id="hub-company-logo-preview">
+					<span class="hub-company-logo-empty">IMG</span>
+				</div>
+				<div>
+					<button type="button" class="hub-upload-btn" id="hub-company-upload-btn">Upload</button>
+					<input type="file" id="hub-company-logo-file" accept=".png,.jpg,.jpeg" style="display:none">
+					<div class="hub-upload-meta">Ukuran max 512 KB. Tipe file: png, jpg, jpeg.</div>
+				</div>
+			</div>
+
+			<label for="hub-company-name">Nama Usaha</label>
+			<input id="hub-company-name" placeholder="Contoh: PT Suncurate Medika">
+
+			<label for="hub-company-industry">Bidang Usaha</label>
+			<select id="hub-company-industry">
+				<option value="">Pilih Bidang Usaha...</option>
+				<option value="Healthcare">Healthcare</option>
+				<option value="Pharmaceutical">Pharmaceutical</option>
+				<option value="Distribution">Distribution</option>
+				<option value="Retail">Retail</option>
+				<option value="Services">Services</option>
+			</select>
+
+			<button class="hub-primary" id="hub-company-save" disabled>Buat Data Usaha</button>
+			<div class="hub-note">Logo usaha bisa ditambahkan setelah perusahaan dibuat.</div>
+			<a class="hub-modal-link" href="#" id="hub-create-sample">Data Usaha Sample</a>
+		</div>
+	</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+	(function () {
+		const route = "/api/method/";
+		const state = {
+			languages: [],
+			companies: [],
+			logoFile: null,
+		};
+
+		function $(id) {
+			return document.getElementById(id);
+		}
+
+		function closeModal(id) {
+			$(id).classList.remove("show");
+		}
+
+		function openModal(id) {
+			$(id).classList.add("show");
+		}
+
+		async function api(method, params = {}) {
+			const qs = new URLSearchParams(params).toString();
+			const url = route + method + (qs ? ("?" + qs) : "");
+			const res = await fetch(url, { credentials: "include" });
+			const data = await res.json();
+			if (!res.ok || data.exc) {
+				const error = new Error((data && data.message) || "Request gagal");
+				error.status = res.status;
+				throw error;
+			}
+			return data.message || data;
+		}
+
+		function initials(companyName) {
+			const words = (companyName || "").split(/\s+/).filter(Boolean);
+			if (!words.length) return "AA";
+			if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+			return (words[0][0] + words[1][0]).toUpperCase();
+		}
+
+		function renderCompanies(items) {
+			const grid = $("hub-grid");
+			if (!items.length) {
+				grid.innerHTML = "<div class='hub-empty'>Belum ada data usaha. Klik tombol + untuk menambah usaha.</div>";
+				return;
+			}
+			grid.innerHTML = items.map((c) => (
+				"<article class='hub-card'>" +
+					"<div class='hub-card-body'>" +
+						"<div class='hub-card-avatar'>" + initials(c.name) + "</div>" +
+						"<div class='hub-badge'>TRIAL</div>" +
+					"</div>" +
+					"<div class='hub-card-name'>" + (c.name || "").toLowerCase() + "</div>" +
+				"</article>"
+			)).join("");
+		}
+
+		function renderLanguages(langs, activeLang) {
+			state.languages = langs || [];
+			const sel = $("hub-language");
+			sel.innerHTML = state.languages.map((l) => (
+				"<option value='" + l.language_code + "'>" + l.name + "</option>"
+			)).join("");
+			if (activeLang) {
+				sel.value = activeLang;
+			}
+		}
+
+		function updateCompanySaveState() {
+			const hasName = (($("hub-company-name").value || "").trim().length > 0);
+			$("hub-company-save").disabled = !hasName;
+		}
+
+		function setLogoPreview(file) {
+			const preview = $("hub-company-logo-preview");
+			if (!file) {
+				state.logoFile = null;
+				preview.innerHTML = "<span class='hub-company-logo-empty'>IMG</span>";
+				return;
+			}
+
+			if (file.size > 512 * 1024) {
+				alert("Ukuran file maksimal 512 KB.");
+				$("hub-company-logo-file").value = "";
+				return;
+			}
+
+			state.logoFile = file;
+			const reader = new FileReader();
+			reader.onload = function (e) {
+				preview.innerHTML = "<img src='" + e.target.result + "' alt='Logo usaha'>";
+			};
+			reader.readAsDataURL(file);
+		}
+
+		function bindEvents() {
+			$("hub-help").addEventListener("click", function () {
+				window.location.href = "/app/help";
+			});
+
+			$("hub-2fa").addEventListener("click", function () {
+				if ($("hub-2fa").classList.contains("is-disabled")) {
+					alert("Anda tidak punya izin untuk mengubah pengaturan 2FA.");
+					return;
+				}
+				openModal("hub-2fa-modal");
+			});
+
+			$("hub-add-company").addEventListener("click", function () {
+				openModal("hub-company-modal");
+			});
+
+			document.querySelectorAll("[data-close]").forEach(function (btn) {
+				btn.addEventListener("click", function () {
+					closeModal(btn.getAttribute("data-close"));
+				});
+			});
+
+			document.querySelectorAll(".hub-modal-backdrop").forEach(function (modal) {
+				modal.addEventListener("click", function (event) {
+					if (event.target === modal) {
+						closeModal(modal.id);
+					}
+				});
+			});
+
+			$("hub-language").addEventListener("change", async function (e) {
+				try {
+					await api("erpnext.tmp_suncurate_hub_api.set_language", { language: e.target.value });
+					location.reload();
+				} catch (err) {
+					alert(err.message || "Gagal mengubah bahasa");
+				}
+			});
+
+			$("hub-search").addEventListener("input", function (e) {
+				const q = (e.target.value || "").toLowerCase();
+				const filtered = state.companies.filter((c) => ((c.name || "").toLowerCase().includes(q)));
+				renderCompanies(filtered);
+			});
+
+			$("hub-2fa-save").addEventListener("click", async function () {
+				const selected = document.querySelector("input[name='hub-2fa-method']:checked");
+				const method = selected ? selected.value : "google";
+				try {
+					await api("erpnext.tmp_suncurate_hub_api.set_2fa_method", { method: method });
+					closeModal("hub-2fa-modal");
+					alert("Pengaturan 2FA berhasil disimpan.");
+				} catch (err) {
+					alert(err.message || "Gagal mengatur 2FA");
+				}
+			});
+
+			$("hub-company-name").addEventListener("input", updateCompanySaveState);
+			$("hub-company-upload-btn").addEventListener("click", function () {
+				$("hub-company-logo-file").click();
+			});
+			$("hub-company-logo-file").addEventListener("change", function (e) {
+				const file = e.target.files && e.target.files[0];
+				setLogoPreview(file || null);
+			});
+
+			$("hub-create-sample").addEventListener("click", function (e) {
+				e.preventDefault();
+				$("hub-company-name").value = "PT Suncurate Medika";
+				$("hub-company-industry").value = "Healthcare";
+				updateCompanySaveState();
+			});
+
+			$("hub-company-save").addEventListener("click", async function () {
+				const companyName = ($("hub-company-name").value || "").trim();
+				const industry = $("hub-company-industry").value || "";
+
+				if (!companyName) {
+					alert("Nama usaha wajib diisi.");
+					return;
+				}
+
+				try {
+					await api("erpnext.tmp_suncurate_hub_api.create_company", {
+						company_name: companyName,
+						industry: industry,
+					});
+
+					$("hub-company-name").value = "";
+					$("hub-company-industry").value = "";
+					$("hub-company-logo-file").value = "";
+					setLogoPreview(null);
+					updateCompanySaveState();
+					closeModal("hub-company-modal");
+					await loadData();
+				} catch (err) {
+					alert(err.message || "Gagal membuat data usaha");
+				}
+			});
+		}
+
+		async function loadData() {
+			try {
+				const data = await api("erpnext.tmp_suncurate_hub_api.get_hub_data");
+				$("hub-ip").textContent = data.ip || "-";
+				$("hub-user-name").textContent = (data.user && data.user.name) || "-";
+				$("hub-user-email").textContent = (data.user && data.user.email) || "-";
+				renderLanguages(data.languages || [], data.user && data.user.language);
+				state.companies = data.companies || [];
+				renderCompanies(state.companies);
+
+				$("hub-add-company").style.display = data.can_create_company ? "inline-flex" : "none";
+
+				const shield = $("hub-2fa");
+				if (!data.can_manage_2fa) {
+					shield.classList.add("is-disabled");
+					shield.title = "Tidak punya izin ubah 2FA";
+				}
+
+				const twoFactorMethod = (((data.two_factor || {}).method) || "").toLowerCase();
+				const radioGoogle = document.querySelector("input[name='hub-2fa-method'][value='google']");
+				const radioEmail = document.querySelector("input[name='hub-2fa-method'][value='email']");
+				if (twoFactorMethod.indexOf("email") !== -1 && radioEmail) {
+					radioEmail.checked = true;
+				} else if (radioGoogle) {
+					radioGoogle.checked = true;
+				}
+			} catch (err) {
+				if (err && err.status === 403) {
+					window.location.href = "/login?redirect-to=/suncurate-hub";
+					return;
+				}
+				console.error(err);
+				alert("Gagal memuat halaman Data Usaha.");
+			}
+		}
+
+		bindEvents();
+		updateCompanySaveState();
+		loadData();
+	})();
+</script>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

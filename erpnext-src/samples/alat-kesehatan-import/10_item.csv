@@ -1,0 +1,7 @@
+item_code,item_name,item_group,stock_uom,is_stock_item,is_purchase_item,is_sales_item,standard_rate,purchase_uom,sales_uom,has_batch_no,create_new_batch,batch_number_series,has_expiry_date,shelf_life_in_days,has_serial_no,serial_no_series,warranty_period,inspection_required_before_purchase,inspection_required_before_delivery,country_of_origin
+ALKES-TERM-001,Thermometer Infrared,Alat Diagnostik,Unit,1,1,1,850000,Unit,Unit,0,0,,0,,1,TERM-.YYMM.-.####,365,1,1,China
+ALKES-TENS-001,Tensimeter Digital,Alat Diagnostik,Unit,1,1,1,475000,Unit,Unit,0,0,,0,,1,TENS-.YYMM.-.####,365,1,1,China
+ALKES-SYR-001,Syringe 5 ml,Consumable Medis,Pcs,1,1,1,1800,Pcs,Pcs,1,1,SYR-.YYMM.-.####,1,730,0,,0,1,1,Indonesia
+ALKES-MASK-001,Masker Bedah Box 50 pcs,Consumable Medis,Box,1,1,1,28000,Box,Box,1,1,MSK-.YYMM.-.####,1,540,0,,0,1,1,Indonesia
+ALKES-NEB-001,Nebulizer Portable,Terapi,Unit,1,1,1,1250000,Unit,Unit,0,0,,0,,1,NEB-.YYMM.-.####,365,1,1,China
+ALKES-GEL-001,USG Gel 5 Liter,Consumable Medis,Jerigen,1,1,1,145000,Jerigen,Jerigen,1,1,GEL-.YYMM.-.####,1,730,0,,0,1,1,Indonesia

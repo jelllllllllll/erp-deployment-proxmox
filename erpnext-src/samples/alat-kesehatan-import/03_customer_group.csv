@@ -1,0 +1,5 @@
+customer_group_name,parent_customer_group,is_group
+Rumah Sakit,All Customer Groups,0
+Klinik,All Customer Groups,0
+Laboratorium,All Customer Groups,0
+Distributor,All Customer Groups,0

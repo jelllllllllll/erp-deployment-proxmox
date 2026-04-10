@@ -1,0 +1,5 @@
+item_group_name,parent_item_group,is_group
+Alat Kesehatan,All Item Groups,1
+Alat Diagnostik,Alat Kesehatan,0
+Consumable Medis,Alat Kesehatan,0
+Terapi,Alat Kesehatan,0

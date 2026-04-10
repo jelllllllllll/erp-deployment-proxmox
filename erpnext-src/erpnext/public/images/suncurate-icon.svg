@@ -1,0 +1,25 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sunGrad" x1="72" y1="46" x2="184" y2="126" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB703"/>
+      <stop offset="1" stop-color="#FB8500"/>
+    </linearGradient>
+    <linearGradient id="crossGrad" x1="80" y1="84" x2="176" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#25A9E0"/>
+      <stop offset="1" stop-color="#0B4E9C"/>
+    </linearGradient>
+  </defs>
+  <path d="M84 105C91 76 116 56 144 56C172 56 196 76 204 105H84Z" fill="url(#sunGrad)"/>
+  <path d="M111 46L118 71H102L111 46Z" fill="#FF9E00"/>
+  <path d="M75 61L90 82L71 88L75 61Z" fill="#FB8500"/>
+  <path d="M43 90L66 102L51 118L43 90Z" fill="#F97316"/>
+  <path d="M181 46L174 71H190L181 46Z" fill="#FF9E00"/>
+  <path d="M217 61L202 82L221 88L217 61Z" fill="#FB8500"/>
+  <path d="M249 90L226 102L241 118L249 90Z" fill="#F97316"/>
+  <rect x="92" y="84" width="72" height="98" rx="12" fill="url(#crossGrad)"/>
+  <rect x="79" y="97" width="98" height="72" rx="12" fill="url(#crossGrad)"/>
+  <path d="M86 133H108L115 121L124 148L138 108L149 134L160 125L171 133H195" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 174C58 205 89 225 124 225C161 225 193 203 205 171" stroke="#0B4E9C" stroke-width="10" stroke-linecap="round"/>
+  <path d="M205 171C218 153 221 137 216 122" stroke="#1B6CB7" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="212" cy="173" r="15" fill="white" stroke="#0B4E9C" stroke-width="8"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg width="760" height="320" viewBox="0 0 760 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sunGrad" x1="134" y1="40" x2="246" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB703"/>
+      <stop offset="1" stop-color="#FB8500"/>
+    </linearGradient>
+    <linearGradient id="crossGrad" x1="142" y1="88" x2="238" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#25A9E0"/>
+      <stop offset="1" stop-color="#0B4E9C"/>
+    </linearGradient>
+    <linearGradient id="sunText" x1="136" y1="0" x2="324" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FB8500"/>
+      <stop offset="1" stop-color="#FFB703"/>
+    </linearGradient>
+    <linearGradient id="cureText" x1="326" y1="0" x2="630" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B4E9C"/>
+      <stop offset="1" stop-color="#1B75BC"/>
+    </linearGradient>
+  </defs>
+  <path d="M146 109C153 80 178 60 206 60C234 60 258 80 266 109H146Z" fill="url(#sunGrad)"/>
+  <path d="M173 50L180 75H164L173 50Z" fill="#FF9E00"/>
+  <path d="M137 65L152 86L133 92L137 65Z" fill="#FB8500"/>
+  <path d="M105 94L128 106L113 122L105 94Z" fill="#F97316"/>
+  <path d="M243 50L236 75H252L243 50Z" fill="#FF9E00"/>
+  <path d="M279 65L264 86L283 92L279 65Z" fill="#FB8500"/>
+  <path d="M311 94L288 106L303 122L311 94Z" fill="#F97316"/>
+  <rect x="154" y="88" width="72" height="98" rx="12" fill="url(#crossGrad)"/>
+  <rect x="141" y="101" width="98" height="72" rx="12" fill="url(#crossGrad)"/>
+  <path d="M148 137H170L177 125L186 152L200 112L211 138L222 129L233 137H257" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 178C120 209 151 229 186 229C223 229 255 207 267 175" stroke="#0B4E9C" stroke-width="10" stroke-linecap="round"/>
+  <path d="M267 175C280 157 283 141 278 126" stroke="#1B6CB7" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="274" cy="177" r="15" fill="white" stroke="#0B4E9C" stroke-width="8"/>
+  <text x="102" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="1">
+    <tspan fill="url(#sunText)">SUN</tspan><tspan fill="url(#cureText)">CURATE</tspan>
+  </text>
+  <line x1="100" y1="300" x2="157" y2="300" stroke="#6B7280" stroke-width="3" stroke-linecap="round"/>
+  <text x="173" y="308" fill="#6B7280" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="4">PRECISION IN HEALTHCARE</text>
+  <line x1="634" y1="300" x2="692" y2="300" stroke="#6B7280" stroke-width="3" stroke-linecap="round"/>
+</svg>
